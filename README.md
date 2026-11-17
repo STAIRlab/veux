@@ -165,6 +165,8 @@ python -m veux --help
 The `veux` packages was used to generate figures for the following publications:
 
 - *On nonlinear geometric transformations of finite elements* [doi: 10.1002/nme.7506](https://doi.org/10.1002/nme.7506)
+- *Structural Response Prediction from Learned System Matrices for Structural Health Monitoring* [doi: 10.1007/978-3-031-96110-6_72](https://doi.org/10.1007/978-3-031-96110-6_72)
+- *Nonlinear modeling of frame members for rapid infrastructure assessment* Ph.D. Thesis
 
 <!-- 
 Similar packages for OpenSees rendering include:
