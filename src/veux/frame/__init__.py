@@ -214,6 +214,10 @@ class FrameArtist:
     def draw_contours(self, state=None, field=None, config=None, scale=1.0):
         pass
 
+    def filter(self, element=None):
+        if element is not None:
+            pass
+
     def skin_elements(self, config):
         pass
 
@@ -565,7 +569,7 @@ class FrameArtist:
         """
         Draw beam elements with extruded cross-sections. By default, cross-sectional
         information is extracted from the model by various means.
-        For `fiber <https://xara.so/user/manual/section/ShearFiber.html>`__ sections the outline is automatically computed
+        For `fiber <https://xara.dev/user/manual/section/frame/MultiaxialFiber.html>`__ sections the outline is automatically computed
         using exterior fibers.
 
         Parameters
@@ -573,7 +577,7 @@ class FrameArtist:
         state : dict, np.ndarray, callable, optional
             The state of the model, see :ref:`State`. Default is None, in which case the reference state of the model is rendered.
         rotation : np.ndarray, optional
-            A callable that returns a quaternion representing the rotation of a given node. In OpenSeesRT models, the `nodeRotation <https://xara.so/user/manual/output/nodeRotation.html>`_ method of a ``Model`` object is typically used.
+            A callable that returns a quaternion representing the rotation of a given node. In Xara models, the `nodeRotation <https://xara.dev/user/manual/output/nodeRotation.html>`_ method of a ``Model`` object is typically used.
         config : dict, optional
             Configuration dictionary for drawing surfaces. If None, a default configuration is used based on the SketchConfig.
         scale : float, optional

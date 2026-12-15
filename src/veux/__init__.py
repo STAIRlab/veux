@@ -40,7 +40,7 @@ def ModelArtist(
 
         - **str**: Treated as a file path. Supported file formats are ``.json`` and ``.tcl``.
         - **dict**: A dictionary representation of the model.
-        - **Model**: An instance of the ``Model`` class from the `xara <https://xara.so>`_ Python package. See the `documentation <https://xara.so/user/manual/model/model_class.html>`_ 
+        - **Model**: An instance of the ``Model`` class from the `xara <https://xara.dev>`_ Python package. See the `documentation <https://xara.dev/user/manual/model/model_class.html>`_ 
           for details.
 
     canvas : str, optional
@@ -488,7 +488,7 @@ def create_artist(
 
         - **str**: Treated as a file path. Supported file formats are ``.json`` and ``.tcl``.
         - **dict**: A dictionary representation of the model.
-        - **Model**: An instance of the ``Model`` class from the `xara <https://xara.so>`_ Python package. See the `documentation <https://xara.so/user/manual/model/model_class.html>`_ 
+        - **Model**: An instance of the ``Model`` class from the `xara <https://xara.dev>`_ Python package. See the `documentation <https://xara.dev/user/manual/model/model_class.html>`_ 
           for details.
 
     canvas : str, optional
@@ -562,7 +562,7 @@ def render(model, state=None, ndf=6,
 
         - **str**: Treated as a file path. Supported file formats are ``.json`` and ``.tcl``.
         - **dict**: A dictionary representation of the model.
-        - **Model**: An instance of the ``Model`` class from the `xara <https://xara.so>`_ Python package. See the `documentation <https://xara.so/user/manual/model/model_class.html>`__
+        - **Model**: An instance of the ``Model`` class from the `xara <https://xara.dev>`_ Python package. See the `documentation <https://xara.dev/user/manual/model/model_class.html>`__
           for details.
 
     res_file : str, optional

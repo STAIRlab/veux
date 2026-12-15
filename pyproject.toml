@@ -1,10 +1,10 @@
 [project]
 name = "veux"
-version = "0.0.46"
+version = "0.0.47"
 authors = [
   {name="Claudio M. Perez", email="50180406+claudioperez@users.noreply.github.com"},
 ]
-description="Fast and friendly finite element visualization for xara and OpenSees/OpenSeesPy."
+description="Fast and friendly finite element visualization for Xara and OpenSees/OpenSeesPy."
 
 license = {file = ".github/LICENSE.txt"}
 readme = "README.md"

@@ -6,13 +6,14 @@ To create a rendering, execute the following command from the anaconda prompt (a
 python -m veux model.json -o model.html
 ```
 
-where `model.json` is a file that defines a finite element model. A common file type
-is the JSON output produced by the OpenSees [`print`](https://xara.so/user/manual/output/print.html) method.
+where `model.json` is a file that defines a finite element model. 
+A common file type
+is the JSON output produced by the OpenSees [`print`](https://xara.dev/user/manual/output/print.html) method.
 
 > **Note** Printing depends on the JSON output of a model. Several materials and
 > elements in the OpenSeesPy and upstream OpenSees implementations do not
-> correctly print to JSON. For the most reliable results, use the newer
-> [`OpenSeesRT`](https://xara.so) distribution.
+> correctly print to JSON. For the most reliable results, use the recent 
+> [`xara`](https://xara.dev) distribution.
 
 If you omit the `-o <file.html>` portion, it will plot immediately in a new
 window using the `matplotlib` [canvas](https://veux.io/library/canvas.html). 
@@ -31,7 +32,7 @@ by just passing a Tcl script instead of the JSON file:
 python -m veux model.tcl -o model.html
 ```
 
-This is implemented efficiently leveraging the new OpenSeesRT interpreter backend to first disable all analysis commands
+This is implemented efficiently leveraging the new OpenSees/Xara interpreter backend to first disable all analysis commands
 before the Tcl script is evaluated.
 
 To plot an elevation (`elev`) plan (`plan`) or section (`sect`) view, use the `--view` flag:

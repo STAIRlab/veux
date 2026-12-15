@@ -66,7 +66,7 @@ artist = veux.render(model, canvas=canvas)
 - **model**: the `model` parameter can be of several types
   - `str` (string) variables are treated like file paths. Supported files are `.json` and `.tcl`
   - `dict` variables are treated
-  - [`Model`](https://xara.so/user/manual/model/model_class.html) variables from the [`xara`](https://xara.so) Python package can be passed directly
+  - [`Model`](https://xara.dev/user/manual/model/model_class.html) variables from the [`xara`](https://xara.dev) Python package can be passed directly
   - The `openseespy.opensees` module to render the current OpenSeesPy model.
 - **canvas**: The `canvas` parameter is a string which indicates which "backend" technology to use. The options are:
   - `"gltf"` is the default canvas and produces the highest quality renderings. You can save renderings drawn by this backend to either `.html` or `.glb` files. `.glb` files are preferred as they are a natural format for 3D objects and can be viewed by standard 3D viewing applications.
