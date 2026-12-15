@@ -36,7 +36,10 @@ This centers around the :ref:`Artist <artist>` class, which provides methods for
    canvas
    motion
    state
+   style
 
+..
+   shape
 
 .. top-level functions
 .. -------------------
