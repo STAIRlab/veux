@@ -4,11 +4,11 @@
 #
 from pathlib import Path
 project = 'veux'
-copyright = '2025, STAIRLab'
+copyright = '2026, STAIRLab'
 author = 'STAIRLab'
-description = "Finite element visualization for xara and OpenSees/OpenSeesPy."
-version = '0.0.26'
-release = '0.0.26'
+description = "Finite element visualization for Xara and OpenSees/OpenSeesPy."
+version = '0.0.47'
+release = '0.0.47'
 
 # -- General configuration ---------------------------------------------------
 
