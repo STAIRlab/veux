@@ -1,7 +1,5 @@
 # Configuration file for the Sphinx documentation builder.
 #
-# https://www.sphinx-doc.org/en/master/usage/configuration.html
-#
 from pathlib import Path
 project = 'veux'
 copyright = '2026, STAIRLab'
@@ -13,6 +11,8 @@ release = '0.0.47'
 # -- General configuration ---------------------------------------------------
 
 extensions = [
+    "myst_nb",
+    "myst_sphinx_gallery",
     "sphinx.ext.autodoc",
     "sphinx.ext.autosummary",
     # "autoapi.extension",
@@ -20,13 +20,17 @@ extensions = [
     "sphinx_copybutton",
     "sphinx.ext.mathjax",
     "sphinx.ext.githubpages",
-    "myst_nb",
     "sphinx_sitemap",
+    "sphinx_design"
 ]
 
 nb_execution_mode = "off"
 nb_execution_excludepatterns = ['*']
-
+myst_enable_extensions = [
+    "dollarmath",
+    "attrs_inline",
+    "html_image",
+]
 # autoapi_dirs = ['../src/mdof']
 
 
@@ -112,6 +116,27 @@ def _add_sitemap_homepage(app, exception):
 
 
 def setup(app):
-    app.connect("build-finished", _add_sitemap_homepage, priority=800)
+    app.connect("build-finished",    _add_sitemap_homepage, priority=800)
     app.connect("html-page-context", _add_css)
     app.connect("html-page-context", _add_examples)
+
+
+# -- Gallery -----------------------------------------------------------------
+# Notebooks under gallery/ are copied by myst_sphinx_gallery into examples/,
+# which is generated at build time and not tracked. To remove the gallery,
+# delete this block, gallery.rst, gallery/, and the entry in index.rst.
+from myst_sphinx_gallery import GalleryConfig, generate_gallery
+
+exclude_patterns.append("gallery")
+
+generate_gallery(
+    GalleryConfig(
+        examples_dirs="gallery",
+        gallery_dirs="examples",
+        root_dir=Path(__file__).resolve().parent,
+        notebook_thumbnail_strategy="markdown",
+        thumbnail_strategy="first",
+        target_prefix="",
+        remove_thumbnail_after_build=False,
+    )
+)
