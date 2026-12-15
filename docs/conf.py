@@ -21,7 +21,7 @@ extensions = [
     "sphinx.ext.mathjax",
     "sphinx.ext.githubpages",
     "myst_nb",
-#   "sphinx_sitemap"
+    "sphinx_sitemap",
 ]
 
 nb_execution_mode = "off"
@@ -40,15 +40,12 @@ language = 'en'
 
 # -- Options for HTML output -------------------------------------------------
 sitemap_url_scheme = "{link}"
-sitemap_excludes = [
-    "https://veux.io/index.html"
-]
-html_extra_path = ["robots.txt"]
+sitemap_excludes = ["index.html", "search.html", "genindex.html", "py-modindex.html"]
+html_extra_path = ["robots.txt", "_icons"]
 html_baseurl = "https://veux.io/"
 html_title = project
 html_theme = "pydata_sphinx_theme"
 html_static_path = ['_static']
-html_favicon = './_static/images/favicon.ico'
 html_css_files = [
     'css/home-css/'+str(file.name) for file in (Path(__file__).parents[0]/"_static/css/home-css/").glob("vars*.css")
 ] + [
@@ -84,7 +81,8 @@ html_static_path = ["_static"]
 
 def _add_examples(app, pagename, templatename, context, doctree):
     if templatename == "home.html":
-        context["home_image"] = "_static/images/girder-light.png"
+        context["home_social_image"] = app.config.html_baseurl + "_static/images/suv.png"
+        context["home_image_alt"] = "Finite element model of an SUV rendered with Veux"
         context["examples"] = [
             {"title": "Basics",      "link": "https://xara.dev/examples/plane/plane-2001.html",     "image": "../_static/images/gallery/Example6.png", "description": "Learn the basics of drawing models."},
             # {"title": "Frames",      "link": f"{g}/examples/portal-moments/",     "image": "../_static/images/gallery/moments.png", "description": "Render structural models with extruded sections."},
@@ -102,6 +100,18 @@ def _add_css(app, pagename, templatename, context, doctree):
 
     app.add_css_file("veux.css")
 
+def _add_sitemap_homepage(app, exception):
+    # Both index.rst and home.html generate index.html. List the root just once.
+    if exception or app.builder.name != "html":
+        return
+    sitemap = Path(app.outdir) / app.config.sitemap_filename
+    if sitemap.is_file():
+        xml = sitemap.read_text(encoding="utf-8")
+        home = f"<url><loc>{app.config.html_baseurl}</loc></url>"
+        sitemap.write_text(xml.replace("</urlset>", home + "</urlset>"), encoding="utf-8")
+
+
 def setup(app):
+    app.connect("build-finished", _add_sitemap_homepage, priority=800)
     app.connect("html-page-context", _add_css)
     app.connect("html-page-context", _add_examples)

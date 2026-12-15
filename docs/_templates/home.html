@@ -2,27 +2,48 @@
 <html lang=en>
 <head>
   <meta charset=utf-8>
-  <title>{{ project }}</title>
-  <meta name=description content="{{ description }}">
+  {% set title = "Veux | Finite Element Visualization" %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description | e }}">
+  <link rel="canonical" href="{{ html_baseurl }}">
+  {% include "favicons.html" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareSourceCode", "SoftwareApplication"],
+    "@id": "{{ html_baseurl }}#software",
+    "name": "Veux",
+    "url": {{ html_baseurl | tojson }},
+    "description": {{ description | tojson }},
+    "image": {{ home_social_image | tojson }},
+    "applicationCategory": "DeveloperApplication",
+    "programmingLanguage": "Python",
+    "author": {"@type": "Organization", "name": "STAIRLab", "url": "https://stairlab.berkeley.edu/"},
+    "codeRepository": "https://github.com/STAIRLab/veux",
+    "license": "https://github.com/STAIRLab/veux/blob/master/.github/LICENSE",
+    "citation": "https://doi.org/10.5281/zenodo.13367076"
+  }
+  </script>
   <meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no">
   <meta http-equiv=x-ua-compatible content="ie=edge">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{{ pathto(home_image,1) }}">
-  <meta name="twitter:title" content="{{ project }}">
-  <meta name="twitter:description" content="{{ description }}">
-  <meta name="twitter:url" content="{{ html_baseurl }}"  />
-  
-  <meta property="og:locale" content="en_US"  />
-  <meta property="og:type" content="article"  />
-  <meta property="og:title" content="{{ project }} | Home"  />
-  <meta property="og:description" content="{{ description }}"  />
-  <meta property="og:url" content="{{ html_baseurl }}"  />
-  <meta property="og:site_name" content="{{ project }} Documentation"  />
-  <meta property="article:modified_time" content="2025-02-04T21:16:39+00:00"  />
-  <meta property="og:image" content="{{ pathto('_static/images/suv.png',1) }}" />
-  <meta property="og:image:width" content="1447"  />
-  <meta property="og:image:height" content="758"  />
-  <meta property="og:image:type" content="image/png"  />
+  <meta name="twitter:image" content="{{ home_social_image }}">
+  <meta name="twitter:image:alt" content="{{ home_image_alt | e }}">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description | e }}">
+  <meta name="twitter:url" content="{{ html_baseurl }}">
+
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description | e }}">
+  <meta property="og:url" content="{{ html_baseurl }}">
+  <meta property="og:site_name" content="Veux">
+  <meta property="og:image" content="{{ home_social_image }}">
+  <meta property="og:image:width" content="1296">
+  <meta property="og:image:height" content="732">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="{{ home_image_alt | e }}">
 
   {%- import "static/webpack-macros.html" as _webpack with context %}
   <script data-cfasync="false">
@@ -30,8 +51,6 @@
     document.documentElement.dataset.theme = "light"; // localStorage.getItem("theme") || "light";
   </script>
 
-  <link rel="canonical" href="https://veux.io" >
-  <link rel="icon" type="image/x-icon" href="_static/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
@@ -116,7 +135,7 @@
           </div>
         </div>
           <div class="flex-column">
-            <img class="header-image only-light" src="{{ pathto('_static/images/suv.png', 1) }}" alt="{{ project }} logo. ">
+            <img class="header-image only-light" src="{{ pathto('_static/images/suv.png', 1) }}" alt="{{ home_image_alt | e }}">
             <img class="header-image only-dark" src="{{ pathto('_static/images/girder-dark.png', 1) }}" alt="{{ project }} logo. ">
           </div>
         </div>
