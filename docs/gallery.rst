@@ -19,6 +19,14 @@ Basics
 
 
 
+Sections
+--------
+
+.. ref-gallery::
+
+   examples/sections/cross-section
+
+
 Plane and Shell Models
 ----------------------
 
