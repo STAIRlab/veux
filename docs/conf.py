@@ -69,6 +69,7 @@ html_show_sphinx = False
 html_show_sourcelink = False
 html_theme_options = {
     "github_url": f"https://github.com/stairlab/{project}",
+    "analytics": {"google_analytics_id": "G-7RVV06EVNB"},
 #   "footer_items": [], #["copyright", "sphinx-version"],
        "logo": {
         #   "text": "veux",
