@@ -32,6 +32,7 @@
     "citation": "https://doi.org/10.5281/zenodo.13367076"
   }
   </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no">
   <meta http-equiv=x-ua-compatible content="ie=edge">
   <meta name="twitter:card" content="summary_large_image">
@@ -143,8 +144,19 @@
           </div>
         </div>
           <div class="flex-column">
+            <!--
             <img class="header-image only-light" src="{{ pathto('_static/images/suv.png', 1) }}" alt="{{ home_image_alt | e }}">
             <img class="header-image only-dark" src="{{ pathto('_static/images/girder-dark.png', 1) }}" alt="{{ project }} logo. ">
+            -->
+            <model-viewer 
+              alt="Finite element model rendering." 
+              src="_static/earthquake.glb" 
+              ar 
+              style="width: 500px; height: 300px;"
+              shadow-intensity="1" 
+              interaction-prompt="none"
+              camera-controls 
+              touch-action="pan-y"></model-viewer>
           </div>
         </div>
       </div>
@@ -153,6 +165,7 @@
 
     <pre class=""><div class="text-center">pip install veux</div></pre>
   <section class="keyfeatures">
+    <!--
     <div class="container is-max-widescreen">
       <div class="keyfeatures-box-container">
         
@@ -195,6 +208,7 @@
         </div>
       </div>
     </div>
+  -->
   </section>
 
   <section class="casestudies">
