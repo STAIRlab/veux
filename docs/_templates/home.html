@@ -32,6 +32,10 @@
     "citation": "https://doi.org/10.5281/zenodo.13367076"
   }
   </script>
+  <script>
+    // Required for meshopt-compressed GLB files.
+    self.ModelViewerElement = {meshoptDecoderLocation: "https://cdn.jsdelivr.net/npm/meshoptimizer@0.25.0/meshopt_decoder.js"};
+  </script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no">
   <meta http-equiv=x-ua-compatible content="ie=edge">
@@ -69,6 +73,7 @@
 
   <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet">
   <link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet">
+  <link href="{{ pathto('_static/styles/bootstrap.css', 1) }}" rel="stylesheet">
   <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css>
   <link rel="stylesheet"
     href="{{ pathto('_static/css', 1) }}/home-css/news.css">
@@ -152,6 +157,7 @@
               alt="Finite element model rendering." 
               src="_static/earthquake.glb" 
               ar 
+              autoplay
               style="width: 500px; height: 300px;"
               shadow-intensity="1" 
               interaction-prompt="none"
