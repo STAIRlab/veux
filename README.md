@@ -34,8 +34,7 @@ Windows) or load it into a free online viewer in like [gltf-viewer](https://gltf
 `veux` is further distinguished by its features for geometrically exact simulations
 of constrained bodies like rods and shells.
 
-Documentation is available at [https://veux.io/](https://veux.io) and an extensive set of 
-examples at [https://gallery.stairlab.io](https://gallery.stairlab.io).
+Documentation is available at [https://veux.io/](https://veux.io).
 
 ## Features
 
@@ -160,13 +159,16 @@ python -m veux --help
 
 <br>
 
-## Related Links
+## Highlights
 
-The `veux` packages was used to generate figures for the following publications:
+The `veux` package was used to generate figures for the following publications:
 
 - *On nonlinear geometric transformations of finite elements* [doi: 10.1002/nme.7506](https://doi.org/10.1002/nme.7506)
 - *Structural Response Prediction from Learned System Matrices for Structural Health Monitoring* [doi: 10.1007/978-3-031-96110-6_72](https://doi.org/10.1007/978-3-031-96110-6_72)
 - *Nonlinear modeling of frame members for rapid infrastructure assessment* Ph.D. Thesis
+
+It has also been used to communicate scientific developments in research highlights:
+- [How Researchers Decoded the Loopy Physics of Hula Hooping](https://vcresearch.berkeley.edu/news/how-researchers-decoded-loopy-physics-hula-hooping)
 
 <!-- 
 Similar packages for OpenSees rendering include:
